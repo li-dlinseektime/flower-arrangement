@@ -1,270 +1,7 @@
-const FLOWERS = [
-  // 主花与配花 (13)
-  {
-    id: "sunflower",
-    name: "向日葵",
-    cat: "flower",
-    tags: ["bloom", "warm"],
-    src: "assets/flowers/sunflower.png",
-    width: 112,
-    lang: "沉默的爱、信念与向阳而生",
-    intro: "自带阳光感的主花，插在花束中心能立刻定下温暖明亮的基调。",
-  },
-  {
-    id: "rose",
-    name: "粉玫瑰",
-    cat: "flower",
-    tags: ["bloom", "romantic"],
-    src: "assets/flowers/rose.png",
-    width: 108,
-    lang: "温柔的爱意与初恋般的悸动",
-    intro: "层叠饱满的柔粉色花瓣，无论单支独放还是搭配浅色配花都很耐看。",
-  },
-  {
-    id: "peony",
-    name: "酒红牡丹",
-    cat: "flower",
-    tags: ["bloom", "autumn", "romantic"],
-    src: "assets/flowers/peony.png",
-    width: 114,
-    lang: "浓情、优雅与丰盈的祝福",
-    intro: "浓郁的复古酒红色调，能为浅色系花束压住视觉重心、增添高级感。",
-  },
-  {
-    id: "tulip",
-    name: "珊瑚郁金香",
-    cat: "flower",
-    tags: ["bloom", "warm", "romantic"],
-    src: "assets/flowers/tulip.png",
-    width: 78,
-    lang: "永恒的祝福与热烈的告白",
-    intro: "修长舒展的杯状花型，适合错落插在花瓶两侧制造轻盈线条感。",
-  },
-  {
-    id: "hydrangea",
-    name: "蓝绣球",
-    cat: "flower",
-    tags: ["bloom", "cool"],
-    src: "assets/flowers/hydrangea.png",
-    width: 124,
-    lang: "希望、团聚与美满",
-    intro: "蓬松的粉蓝色大花球，一两支就能撑起花束体积，作打底主花极佳。",
-  },
-  {
-    id: "freesia",
-    name: "小苍兰",
-    cat: "flower",
-    tags: ["warm", "pastoral", "airy"],
-    src: "assets/flowers/freesia.png",
-    width: 96,
-    lang: "纯洁、恬淡与幸福的微风",
-    intro: "枝头呈自然弯弧的小花串，自带优雅香氛气质，适合点缀在花束边缘。",
-  },
-  {
-    id: "chamomile",
-    name: "洋甘菊",
-    cat: "flower",
-    tags: ["cool", "pastoral", "airy"],
-    src: "assets/flowers/chamomile.png",
-    width: 122,
-    lang: "逆境中的力量与温柔陪伴",
-    intro: "小巧灵动的白瓣黄芯，是营造法式田园和自然感花束的万能配花。",
-  },
-  {
-    id: "calla_lily",
-    name: "马蹄莲",
-    cat: "flower",
-    tags: ["bloom", "cool"],
-    src: "assets/flowers/calla_lily.png",
-    width: 82,
-    lang: "纯洁无瑕与虔诚的守护",
-    intro: "极简利落的流线型花苞，自带清冷高级感，适合现代简约插花。",
-  },
-  {
-    id: "poppy",
-    name: "虞美人",
-    cat: "flower",
-    tags: ["bloom", "warm", "pastoral"],
-    src: "assets/flowers/poppy.svg",
-    width: 88,
-    lang: "生机、安慰与随风摇曳的诗意",
-    intro: "薄如蝉翼的杏橘色花瓣配细长花茎，高高探出瓶口时最有灵气。",
-  },
-  {
-    id: "ranunculus",
-    name: "洋牡丹",
-    cat: "flower",
-    tags: ["bloom", "romantic", "warm"],
-    src: "assets/flowers/ranunculus.svg",
-    width: 96,
-    lang: "迷人的魅力与如期而至的温柔",
-    intro: "花瓣比玫瑰更细密层叠，圆润可爱的蜜桃色调让花束更有少女感。",
-  },
-  {
-    id: "anemone",
-    name: "银莲花",
-    cat: "flower",
-    tags: ["bloom", "cool"],
-    src: "assets/flowers/anemone.svg",
-    width: 94,
-    lang: "期待、真诚与不期而遇",
-    intro: "洁白花瓣映衬深邃墨蓝花芯，在柔和花束里能瞬间抓人眼球。",
-  },
-  {
-    id: "delphinium",
-    name: "飞燕草",
-    cat: "flower",
-    tags: ["cool", "airy"],
-    src: "assets/flowers/delphinium.svg",
-    width: 92,
-    lang: "轻盈、自由与清明的心境",
-    intro: "高挑的天蓝色花序，插在后排能轻松拉出花艺作品的纵向高度。",
-  },
-  {
-    id: "lavender",
-    name: "薰衣草",
-    cat: "flower",
-    tags: ["pastoral", "airy", "autumn"],
-    src: "assets/flowers/lavender.png",
-    width: 52,
-    lang: "等待爱情与宁静的呼吸",
-    intro: "细长紫蓝花穗，用来勾勒花束外轮廓或增添乡野气息非常合适。",
-  },
-
-  // 观赏草与叶材 (9)
-  {
-    id: "feather_reed",
-    name: "拂子茅",
-    cat: "grass",
-    tags: ["grass", "autumn", "airy"],
-    src: "assets/flowers/feather_reed.svg",
-    width: 92,
-    lang: "旷野之风与松弛感",
-    intro: "轻盈蓬松的麦金色羽毛状观赏草，能打破传统花束的圆整感，仙气十足。",
-  },
-  {
-    id: "fountain_grass",
-    name: "狼尾草",
-    cat: "grass",
-    tags: ["grass", "autumn"],
-    src: "assets/flowers/fountain_grass.svg",
-    width: 92,
-    lang: "坚韧、自由与秋日私语",
-    intro: "毛茸茸的紫褐色穗状观赏草，和暖色花朵搭配会非常有油画质感。",
-  },
-  {
-    id: "oat_grass",
-    name: "燕麦草",
-    cat: "grass",
-    tags: ["grass", "pastoral", "warm"],
-    src: "assets/flowers/oat_grass.svg",
-    width: 98,
-    lang: "丰收的喜悦与自然野趣",
-    intro: "低垂摇曳的青金色燕麦小穗，让整瓶花仿佛刚从清晨草坡采回。",
-  },
-  {
-    id: "pampas",
-    name: "芦苇穗",
-    cat: "grass",
-    tags: ["grass", "autumn"],
-    src: "assets/flowers/pampas.png",
-    width: 92,
-    lang: "温柔守望与岁月静好",
-    intro: "蓬软的奶咖色芒草与兔尾草组合，秋冬氛围感和韩系花束的灵魂搭档。",
-  },
-  {
-    id: "eucalyptus",
-    name: "尤加利",
-    cat: "grass",
-    tags: ["foliage", "cool"],
-    src: "assets/flowers/eucalyptus.png",
-    width: 108,
-    lang: "恩赐、回忆与沉静的力量",
-    intro: "自带灰调的鼠尾草绿圆叶，是最经典的“万能打底叶材”，怎么插都高级。",
-  },
-  {
-    id: "olive",
-    name: "橄榄枝",
-    cat: "grass",
-    tags: ["foliage", "pastoral"],
-    src: "assets/flowers/olive.png",
-    width: 106,
-    lang: "和平、安宁与长久之约",
-    intro: "修长的银绿叶片缀着小巧橄榄果，自带地中海阳光下的松弛感。",
-  },
-  {
-    id: "fern",
-    name: "蕨叶",
-    cat: "grass",
-    tags: ["foliage"],
-    src: "assets/flowers/fern.svg",
-    width: 98,
-    lang: "诚实、信赖与森林气息",
-    intro: "对称展开的羽状翠绿叶片，适合垫在花束底层铺出饱满绿意。",
-  },
-  {
-    id: "dusty_miller",
-    name: "银叶菊",
-    cat: "grass",
-    tags: ["foliage", "cool", "autumn"],
-    src: "assets/flowers/dusty_miller.svg",
-    width: 96,
-    lang: "收获、细腻与冬日暖霜",
-    intro: "表面覆着一层银白绒毛的莫兰迪灰绿叶，能柔和所有艳丽花色。",
-  },
-  {
-    id: "monstera",
-    name: "龟背竹叶",
-    cat: "grass",
-    tags: ["foliage"],
-    src: "assets/flowers/monstera.svg",
-    width: 108,
-    lang: "健康长寿与热烈的生命力",
-    intro: "极具雕塑感的大片裂叶，只放一两片就能营造热带自然架构感。",
-  },
-
-  // 果枝与配材干花 (4) -> 总计 26 种植物
-  {
-    id: "babysbreath",
-    name: "满天星",
-    cat: "dried",
-    tags: ["airy", "romantic", "cool"],
-    src: "assets/flowers/babysbreath.png",
-    width: 112,
-    lang: "甘愿做配角的纯真守候",
-    intro: "如云雾般细碎的白色小花，填补花束空隙时能带来梦幻朦胧感。",
-  },
-  {
-    id: "billy_balls",
-    name: "黄金球",
-    cat: "dried",
-    tags: ["warm", "autumn", "airy"],
-    src: "assets/flowers/billy_balls.png",
-    width: 122,
-    lang: "永远幸福与跳跃的童心",
-    intro: "圆滚滚的亮黄色小绒球与金合欢组合，既有鲜花活力又可作干花长存。",
-  },
-  {
-    id: "hypericum",
-    name: "红豆果枝",
-    cat: "dried",
-    tags: ["autumn", "warm"],
-    src: "assets/flowers/hypericum.svg",
-    width: 94,
-    lang: "相思、喜悦与热忱的心",
-    intro: "饱满圆润的朱红浆果，在素雅花束里点缀一枝就能点亮视觉焦点。",
-  },
-  {
-    id: "cotton",
-    name: "棉花枝",
-    cat: "dried",
-    tags: ["autumn", "cool"],
-    src: "assets/flowers/cotton.svg",
-    width: 94,
-    lang: "珍惜眼前人与温暖抱抱",
-    intro: "毛茸茸的雪白棉桃配质朴褐枝，自带治愈系冬日暖意。",
-  },
-];
+let FLOWERS = [];
+let CONTAINERS = [];
+let RIBBONS = [];
+let BACKGROUNDS = [];
 
 const ORDERS = [
   {
@@ -351,57 +88,6 @@ const ORDERS = [
     replyGreat: "主花稳重、观赏草灵动，高低错落的层次感非常专业，完全可以摆在橱窗 C 位了！",
     replyGood: "很有想法的尝试！再多丰富几支主花或观赏草，作品会更有张力。",
   },
-];
-
-const CONTAINERS = [
-  {
-    id: "ceramic",
-    name: "奶白陶罐",
-    typeLabel: "花瓶",
-    isWrap: false,
-    back: "assets/vases/vase_ceramic_back.png",
-    front: "assets/vases/vase_ceramic_front.png",
-  },
-  {
-    id: "glass",
-    name: "琥珀玻璃瓶",
-    typeLabel: "花瓶",
-    isWrap: false,
-    back: "assets/vases/vase_glass_back.png",
-    front: "assets/vases/vase_glass_front.png",
-  },
-  {
-    id: "pitcher",
-    name: "鼠尾草陶壶",
-    typeLabel: "花瓶",
-    isWrap: false,
-    back: "assets/vases/vase_pitcher_back.png",
-    front: "assets/vases/vase_pitcher_front.png",
-  },
-  {
-    id: "wrap_kraft",
-    name: "牛皮纸麻绳",
-    typeLabel: "花束包装",
-    isWrap: true,
-    back: "assets/vases/wrap_kraft_back.png",
-    front: "assets/vases/wrap_kraft_front.png",
-  },
-  {
-    id: "wrap_linen",
-    name: "奶白丝带纸",
-    typeLabel: "花束包装",
-    isWrap: true,
-    back: "assets/vases/wrap_linen_back.svg",
-    front: "assets/vases/wrap_linen_front.svg",
-  },
-];
-
-const BACKGROUNDS = [
-  { id: "table", name: "晨光木桌", src: "assets/bg_table.jpg" },
-  { id: "linen", name: "暮色亚麻", src: "assets/bg_linen.jpg" },
-  { id: "greenhouse", name: "阳光花房", src: "assets/bg_greenhouse.svg" },
-  { id: "rainy", name: "雨夜窗台", src: "assets/bg_rainy.svg" },
-  { id: "gingham", name: "格纹野餐", src: "assets/bg_gingham.svg" },
 ];
 
 const NOTES = [
@@ -536,8 +222,10 @@ const STORAGE_KEY = "cozy_flower_mvp_v3";
 
 const state = {
   containerIndex: 0,
+  ribbonIndex: 0,
   bgIndex: 0,
   category: "all",
+  colorFilter: "all",
   stems: [],
   selectedId: null,
   soundEnabled: true,
@@ -559,9 +247,11 @@ const gameStage = document.getElementById("gameStage");
 const stageBg = document.getElementById("stageBg");
 const vaseBack = document.getElementById("vaseBack");
 const vaseFront = document.getElementById("vaseFront");
+const ribbonLayer = document.getElementById("ribbonLayer");
 const flowersContainer = document.getElementById("flowersContainer");
 const flowerTray = document.getElementById("flowerTray");
 const categoryTabs = document.getElementById("categoryTabs");
+const colorFilterRow = document.getElementById("colorFilterRow");
 const btnTrayLeft = document.getElementById("btnTrayLeft");
 const btnTrayRight = document.getElementById("btnTrayRight");
 const flowerToolbar = document.getElementById("flowerToolbar");
@@ -660,6 +350,7 @@ function saveState() {
       STORAGE_KEY,
       JSON.stringify({
         containerIndex: state.containerIndex,
+        ribbonIndex: state.ribbonIndex,
         bgIndex: state.bgIndex,
         stems: state.stems,
         nextId: state.nextId,
@@ -680,10 +371,13 @@ function loadState() {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return;
     const data = JSON.parse(raw);
-    if (typeof data.containerIndex === "number") {
+    if (typeof data.containerIndex === "number" && CONTAINERS.length) {
       state.containerIndex = data.containerIndex % CONTAINERS.length;
     }
-    if (typeof data.bgIndex === "number") {
+    if (typeof data.ribbonIndex === "number" && RIBBONS.length) {
+      state.ribbonIndex = data.ribbonIndex % RIBBONS.length;
+    }
+    if (typeof data.bgIndex === "number" && BACKGROUNDS.length) {
       state.bgIndex = data.bgIndex % BACKGROUNDS.length;
     }
     if (Array.isArray(data.stems)) {
@@ -715,6 +409,7 @@ function loadState() {
 function snapshotState() {
   return JSON.stringify({
     containerIndex: state.containerIndex,
+    ribbonIndex: state.ribbonIndex,
     stems: state.stems,
     nextId: state.nextId,
   });
@@ -732,6 +427,7 @@ function performUndo() {
   if (undoStack.length === 0) return;
   const snap = JSON.parse(undoStack.pop());
   state.containerIndex = snap.containerIndex;
+  state.ribbonIndex = snap.ribbonIndex || 0;
   state.stems = snap.stems;
   state.nextId = snap.nextId;
   state.selectedId = null;
@@ -744,15 +440,27 @@ function performUndo() {
 }
 
 function renderContainer() {
-  const c = CONTAINERS[state.containerIndex];
+  if (!CONTAINERS.length) return;
+  const c = CONTAINERS[state.containerIndex % CONTAINERS.length];
   vaseBack.src = c.back;
   vaseFront.src = c.front;
   vaseBack.classList.toggle("is-wrap", c.isWrap);
   vaseFront.classList.toggle("is-wrap", c.isWrap);
+
+  const r = RIBBONS[state.ribbonIndex % Math.max(1, RIBBONS.length)];
+  if (r && r.src) {
+    ribbonLayer.src = r.src;
+    ribbonLayer.classList.remove("hidden");
+    ribbonLayer.classList.toggle("is-wrap", c.isWrap);
+  } else {
+    ribbonLayer.classList.add("hidden");
+    ribbonLayer.src = "";
+  }
 }
 
 function renderBg() {
-  stageBg.src = BACKGROUNDS[state.bgIndex].src;
+  if (!BACKGROUNDS.length) return;
+  stageBg.src = BACKGROUNDS[state.bgIndex % BACKGROUNDS.length].src;
 }
 
 function showBotanicalInfo(flower) {
@@ -769,27 +477,39 @@ function showBotanicalInfo(flower) {
 
 function buildTray() {
   flowerTray.innerHTML = "";
-  const list =
-    state.category === "all" ? FLOWERS : FLOWERS.filter((f) => f.cat === state.category);
+  const list = FLOWERS.filter((f) => {
+    const catOk = state.category === "all" || f.cat === state.category;
+    const colorOk = state.colorFilter === "all" || f.color === state.colorFilter;
+    return catOk && colorOk;
+  });
   list.forEach((flower) => {
     const btn = document.createElement("button");
     btn.className = "tray-item";
     btn.type = "button";
     btn.title = `${flower.name} · ${flower.lang}`;
-    btn.innerHTML = `<img src="${flower.src}" alt="${flower.name}" /><span>${flower.name}</span>`;
+    btn.innerHTML = `<img src="${flower.src}" alt="${flower.name}" loading="lazy" decoding="async" /><span>${flower.name}</span>`;
     btn.addEventListener("click", () => addFlower(flower));
     flowerTray.appendChild(btn);
   });
   flowerTray.scrollLeft = 0;
 }
 
-// Category tabs & tray scrolling (mouse wheel + arrows)
+// Category tabs, color filter & tray scrolling
 categoryTabs.addEventListener("click", (e) => {
   const tab = e.target.closest(".cat-tab");
   if (!tab) return;
   state.category = tab.dataset.cat;
   categoryTabs.querySelectorAll(".cat-tab").forEach((t) => t.classList.remove("active"));
   tab.classList.add("active");
+  buildTray();
+});
+
+colorFilterRow.addEventListener("click", (e) => {
+  const dot = e.target.closest(".color-dot");
+  if (!dot) return;
+  state.colorFilter = dot.dataset.color;
+  colorFilterRow.querySelectorAll(".color-dot").forEach((d) => d.classList.remove("active"));
+  dot.classList.add("active");
   buildTray();
 });
 
@@ -825,12 +545,12 @@ function openPicker(mode) {
   pickerGrid.innerHTML = "";
 
   if (mode === "container") {
-    pickerTitle.textContent = "选择容器（花瓶 / 花束包装）";
+    pickerTitle.textContent = "容器与丝带配饰（可自由混搭）";
     CONTAINERS.forEach((c, idx) => {
       const opt = document.createElement("button");
       opt.type = "button";
       opt.className = `picker-option${idx === state.containerIndex ? " active" : ""}`;
-      opt.innerHTML = `<img src="${c.back}" alt="${c.name}" /><span class="opt-tag">${c.typeLabel}</span><span class="opt-name">${c.name}</span>`;
+      opt.innerHTML = `<img src="${c.back}" alt="${c.name}" loading="lazy" /><span class="opt-tag">${c.typeLabel}</span><span class="opt-name">${c.name}</span>`;
       opt.addEventListener("click", () => {
         if (state.containerIndex !== idx) {
           pushUndo();
@@ -840,8 +560,36 @@ function openPicker(mode) {
         renderContainer();
         renderOrderBanner();
         saveState();
-        openPicker("container"); // close after select
+        pickerGrid.querySelectorAll(".picker-option[data-kind='container']").forEach((el, i) => {
+          el.classList.toggle("active", i === idx);
+        });
       });
+      opt.dataset.kind = "container";
+      pickerGrid.appendChild(opt);
+    });
+
+    // Composable Ribbons in the same picker
+    RIBBONS.forEach((r, idx) => {
+      const opt = document.createElement("button");
+      opt.type = "button";
+      opt.className = `picker-option${idx === state.ribbonIndex ? " active" : ""}`;
+      const thumbHtml = r.src
+        ? `<img src="${r.src}" alt="${r.name}" loading="lazy" />`
+        : `<div style="width:54px;height:62px;display:flex;align-items:center;justify-content:center;color:#998A7C;font-size:12px;">无</div>`;
+      opt.innerHTML = `${thumbHtml}<span class="opt-tag">丝带配饰</span><span class="opt-name">${r.name}</span>`;
+      opt.addEventListener("click", () => {
+        if (state.ribbonIndex !== idx) {
+          pushUndo();
+        }
+        state.ribbonIndex = idx;
+        playTone(680, 0.07, "sine", 0.05);
+        renderContainer();
+        saveState();
+        pickerGrid.querySelectorAll(".picker-option[data-kind='ribbon']").forEach((el, i) => {
+          el.classList.toggle("active", i === idx);
+        });
+      });
+      opt.dataset.kind = "ribbon";
       pickerGrid.appendChild(opt);
     });
   } else {
@@ -850,7 +598,7 @@ function openPicker(mode) {
       const opt = document.createElement("button");
       opt.type = "button";
       opt.className = `picker-option${idx === state.bgIndex ? " active" : ""}`;
-      opt.innerHTML = `<img src="${b.src}" alt="${b.name}" style="object-fit:cover" /><span class="opt-name">${b.name}</span>`;
+      opt.innerHTML = `<img src="${b.src}" alt="${b.name}" loading="lazy" style="object-fit:cover" /><span class="opt-name">${b.name}</span>`;
       opt.addEventListener("click", () => {
         state.bgIndex = idx;
         playTone(520, 0.08, "triangle", 0.06);
@@ -1456,6 +1204,13 @@ async function renderPostcard() {
   // 4. Container Front Mask
   ctx.drawImage(vFrontImg, vX, vY, vW, vH);
 
+  // 5. Optional Ribbon Layer
+  const ribbon = RIBBONS[state.ribbonIndex];
+  if (ribbon && ribbon.src) {
+    const rImg = await loadImage(ribbon.src);
+    ctx.drawImage(rImg, vX, vY, vW, vH);
+  }
+
   // 4b. Painting Palette Swatch Stamp if active
   if (state.paletteMode) {
     const pal = PAINTING_PALETTES[state.paletteIndex % PAINTING_PALETTES.length];
@@ -1642,16 +1397,32 @@ btnDownloadCard.addEventListener("click", () => {
   link.click();
 });
 
-// Init
-loadState();
-renderBg();
-renderContainer();
-categoryTabs.querySelectorAll(".cat-tab").forEach((t) => {
-  t.classList.toggle("active", t.dataset.cat === state.category);
-});
-buildTray();
-renderStems();
-renderOrderBanner();
-if (!state.introDone && state.stems.length === 0) {
-  openIntroModal();
+// Init (load modular JSON catalogs first)
+async function init() {
+  const [plantsRes, containersRes, scenesRes] = await Promise.all([
+    fetch("data/plants.json"),
+    fetch("data/containers.json"),
+    fetch("data/scenes.json"),
+  ]);
+  FLOWERS = await plantsRes.json();
+  const cData = await containersRes.json();
+  CONTAINERS = cData.containers || [];
+  RIBBONS = cData.ribbons || [];
+  BACKGROUNDS = await scenesRes.json();
+
+  loadState();
+  renderBg();
+  renderContainer();
+  categoryTabs.querySelectorAll(".cat-tab").forEach((t) => {
+    t.classList.toggle("active", t.dataset.cat === state.category);
+  });
+  buildTray();
+  renderStems();
+  renderOrderBanner();
+  renderPaletteBanner();
+  if (!state.introDone && state.stems.length === 0) {
+    openIntroModal();
+  }
 }
+
+init();

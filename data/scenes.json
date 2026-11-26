@@ -1,0 +1,7 @@
+[
+  { "id": "table", "name": "晨光木桌", "src": "assets/bg_table.jpg" },
+  { "id": "linen", "name": "暮色亚麻", "src": "assets/bg_linen.jpg" },
+  { "id": "greenhouse", "name": "阳光花房", "src": "assets/bg_greenhouse.svg" },
+  { "id": "rainy", "name": "雨夜窗台", "src": "assets/bg_rainy.svg" },
+  { "id": "gingham", "name": "格纹野餐", "src": "assets/bg_gingham.svg" }
+]

@@ -125,11 +125,12 @@
       <!-- Hint Toast -->
       <div class="hint-toast" id="hintToast">点击下方植物插进容器，拖动花朵或右上角 ↻ 旋转缩放</div>
 
-      <!-- Arrangement Area -->
+      <!-- Arrangement Area (5-Layer Composable Canvas) -->
       <div class="arrangement-layer" id="arrangementLayer">
         <img class="vase-img vase-back" id="vaseBack" alt="容器底层" draggable="false" />
         <div class="flowers-container" id="flowersContainer"></div>
         <img class="vase-img vase-front" id="vaseFront" alt="容器前景遮罩" draggable="false" />
+        <img class="vase-img ribbon-layer hidden" id="ribbonLayer" alt="丝带配饰层" draggable="false" />
       </div>
 
       <!-- Selected Flower Floating Controls (5 clean actions) -->
@@ -152,6 +153,16 @@
           </div>
           <span class="tray-count" id="auraBadge" title="实时感应你的花束气质">气质：静谧初生</span>
           <span class="tray-count" id="stemCount">已插 0 支</span>
+        </div>
+        <div class="color-filter-row" id="colorFilterRow" aria-label="按色系筛选">
+          <button class="color-dot all active" data-color="all" title="全部颜色">全</button>
+          <button class="color-dot" data-color="yellow" style="background:#f2c94c" title="暖黄色系"></button>
+          <button class="color-dot" data-color="pink" style="background:#f2a6a0" title="粉珊瑚系"></button>
+          <button class="color-dot" data-color="red" style="background:#b84a48" title="酒红朱红"></button>
+          <button class="color-dot" data-color="blue" style="background:#8db7e2" title="蓝紫色系"></button>
+          <button class="color-dot" data-color="white" style="background:#f8f5ee" title="奶白素雅"></button>
+          <button class="color-dot" data-color="green" style="background:#7ea16b" title="清新绿叶"></button>
+          <button class="color-dot" data-color="earth" style="background:#c7a67b" title="大地麦色"></button>
         </div>
         <div class="tray-scroll-row">
           <button class="scroll-arrow" id="btnTrayLeft" aria-label="向左滑动">‹</button>

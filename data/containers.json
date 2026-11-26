@@ -1,0 +1,66 @@
+{
+  "containers": [
+    {
+      "id": "ceramic",
+      "name": "奶白陶罐",
+      "typeLabel": "花瓶",
+      "isWrap": false,
+      "back": "assets/vases/vase_ceramic_back.png",
+      "front": "assets/vases/vase_ceramic_front.png"
+    },
+    {
+      "id": "glass",
+      "name": "琥珀玻璃瓶",
+      "typeLabel": "花瓶",
+      "isWrap": false,
+      "back": "assets/vases/vase_glass_back.png",
+      "front": "assets/vases/vase_glass_front.png"
+    },
+    {
+      "id": "pitcher",
+      "name": "鼠尾草陶壶",
+      "typeLabel": "花瓶",
+      "isWrap": false,
+      "back": "assets/vases/vase_pitcher_back.png",
+      "front": "assets/vases/vase_pitcher_front.png"
+    },
+    {
+      "id": "wrap_kraft",
+      "name": "牛皮纸包装",
+      "typeLabel": "花束包装",
+      "isWrap": true,
+      "back": "assets/vases/wrap_kraft_back.png",
+      "front": "assets/vases/wrap_kraft_front.png"
+    },
+    {
+      "id": "wrap_linen",
+      "name": "奶白包装纸",
+      "typeLabel": "花束包装",
+      "isWrap": true,
+      "back": "assets/vases/wrap_linen_back.svg",
+      "front": "assets/vases/wrap_linen_front.svg"
+    }
+  ],
+  "ribbons": [
+    {
+      "id": "none",
+      "name": "无额外丝带",
+      "src": ""
+    },
+    {
+      "id": "sage",
+      "name": "鼠尾草绿丝带",
+      "src": "assets/ribbons/ribbon_sage.svg"
+    },
+    {
+      "id": "twine",
+      "name": "原色麻绳结",
+      "src": "assets/ribbons/ribbon_twine.svg"
+    },
+    {
+      "id": "velvet",
+      "name": "复古酒红丝绒",
+      "src": "assets/ribbons/ribbon_velvet.svg"
+    }
+  ]
+}

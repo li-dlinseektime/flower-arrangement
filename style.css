@@ -492,7 +492,7 @@ body {
 .vase-img {
   position: absolute;
   left: 50%;
-  bottom: 158px;
+  bottom: 174px;
   transform: translateX(-50%);
   width: 42%;
   max-width: 190px;
@@ -503,7 +503,7 @@ body {
 .vase-img.is-wrap {
   width: 48%;
   max-width: 215px;
-  bottom: 148px;
+  bottom: 162px;
 }
 
 .vase-back {
@@ -519,6 +519,15 @@ body {
 .vase-front {
   z-index: 20;
   pointer-events: none;
+}
+
+.ribbon-layer {
+  z-index: 22;
+  pointer-events: none;
+}
+
+.ribbon-layer.hidden {
+  display: none;
 }
 
 .flower-stem {
@@ -596,7 +605,7 @@ body {
 .flower-toolbar {
   position: absolute;
   left: 50%;
-  bottom: 146px;
+  bottom: 168px;
   transform: translateX(-50%);
   z-index: 35;
   display: flex;
@@ -693,6 +702,53 @@ body {
   font-size: 11px;
   color: var(--ink-soft);
   white-space: nowrap;
+}
+
+.color-filter-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+  padding: 0 2px;
+}
+
+.color-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(74, 59, 50, 0.22);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.color-dot.all {
+  width: auto;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: rgba(125, 107, 93, 0.12);
+  color: var(--ink-soft);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.color-dot.active {
+  transform: scale(1.12);
+  box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px var(--sage);
+}
+
+.color-dot.all.active {
+  background: var(--sage);
+  color: #fff;
+  box-shadow: none;
+  border-color: transparent;
+}
+
+.picker-sub-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  margin: 8px 0 5px;
 }
 
 .tray-scroll-row {
