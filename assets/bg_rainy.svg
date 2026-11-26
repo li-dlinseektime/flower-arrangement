@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="rnWall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3E4B59"/>
+      <stop offset="100%" stop-color="#536170"/>
+    </linearGradient>
+    <linearGradient id="rnGlass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#293545"/>
+      <stop offset="65%" stop-color="#3B4D63"/>
+      <stop offset="100%" stop-color="#58697B"/>
+    </linearGradient>
+    <radialGradient id="rnLamp" cx="0.18" cy="0.55" r="0.65">
+      <stop offset="0%" stop-color="#FFD99B" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#FFD99B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="720" height="1280" fill="url(#rnWall)"/>
+  <!-- Window Frame -->
+  <rect x="85" y="100" width="550" height="680" rx="14" fill="url(#rnGlass)" stroke="#706256" stroke-width="22"/>
+  <line x1="360" y1="100" x2="360" y2="780" stroke="#706256" stroke-width="14"/>
+  <line x1="85" y1="430" x2="635" y2="430" stroke="#706256" stroke-width="14"/>
+  <!-- Distant Warm Bokeh Lights -->
+  <g fill="#F9D08B" opacity="0.28">
+    <circle cx="190" cy="610" r="18"/><circle cx="250" cy="645" r="12"/>
+    <circle cx="460" cy="590" r="22"/><circle cx="520" cy="635" r="15"/>
+  </g>
+  <!-- Rain Streaks -->
+  <g stroke="#B8CCE0" stroke-width="2.5" stroke-linecap="round" opacity="0.32">
+    <line x1="150" y1="170" x2="136" y2="230"/>
+    <line x1="260" y1="260" x2="246" y2="335"/>
+    <line x1="440" y1="190" x2="426" y2="265"/>
+    <line x1="550" y1="310" x2="536" y2="380"/>
+    <line x1="210" y1="490" x2="196" y2="560"/>
+    <line x1="490" y1="480" x2="476" y2="555"/>
+  </g>
+  <!-- Warm Indoor Glow -->
+  <rect width="720" height="1280" fill="url(#rnLamp)"/>
+  <!-- Dark Walnut Sill -->
+  <rect x="0" y="835" width="720" height="445" fill="#7A614E"/>
+  <rect x="0" y="835" width="720" height="18" fill="#8C715C"/>
+  <rect x="0" y="1010" width="720" height="270" fill="#5E493A"/>
+</svg>

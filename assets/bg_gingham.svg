@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <pattern id="gingham" width="80" height="80" patternUnits="userSpaceOnUse">
+      <rect width="80" height="80" fill="#FAF6EE"/>
+      <rect x="0" y="0" width="40" height="80" fill="#DCE6D5" opacity="0.55"/>
+      <rect x="0" y="0" width="80" height="40" fill="#DCE6D5" opacity="0.55"/>
+    </pattern>
+    <linearGradient id="picWall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EFE7D8"/>
+      <stop offset="100%" stop-color="#E5D9C5"/>
+    </linearGradient>
+  </defs>
+  <rect width="720" height="850" fill="url(#picWall)"/>
+  <!-- Soft Arch Sunlight -->
+  <path d="M120 840 L120 330 A240 240 0 0 1 600 330 L600 840 Z" fill="#FFF9EE" opacity="0.65"/>
+  <!-- Gingham Cloth Table -->
+  <rect x="0" y="835" width="720" height="445" fill="url(#gingham)"/>
+  <line x1="0" y1="835" x2="720" y2="835" stroke="#C5B8A5" stroke-width="4"/>
+  <rect x="0" y="1030" width="720" height="250" fill="#C9BCA8" opacity="0.25"/>
+</svg>

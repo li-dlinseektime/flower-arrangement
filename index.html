@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>一束温柔 · 治愈插花小馆</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <main class="game-stage" id="gameStage">
+      <!-- Background -->
+      <img class="stage-bg" id="stageBg" src="assets/bg_table.jpg" alt="场景背景" draggable="false" />
+
+      <!-- Top Bar (Single-row clean layout) -->
+      <header class="top-bar">
+        <div class="top-left">
+          <button class="pill-btn" id="btnSwitchVase" title="选择花瓶或花束包装">
+            <span>容器</span>
+          </button>
+          <button class="pill-btn" id="btnSwitchBg" title="选择场景">
+            <span>场景</span>
+          </button>
+          <button class="pill-btn" id="btnMoreMenu" title="玩法与工具">
+            <span id="moreMenuLabel">玩法 ▾</span>
+          </button>
+        </div>
+        <div class="top-right">
+          <button class="pill-btn icon-only" id="btnUndo" title="撤销上一步" aria-label="撤销上一步" disabled>
+            <span>↩</span>
+          </button>
+          <button class="pill-btn" id="btnClear" title="清空重插" aria-label="清空重插">
+            <span>清空</span>
+          </button>
+          <button class="pill-btn primary" id="btnSaveCard">
+            <span>卡片</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Mode & Tools Popover Menu -->
+      <div class="menu-popover hidden" id="moreMenuPopover">
+        <button class="menu-item" id="btnOrderMode">
+          <span>花店接单</span>
+          <span class="menu-status" id="orderModeLabel">未开启</span>
+        </button>
+        <button class="menu-item" id="btnPaletteMode">
+          <span>名画配色</span>
+          <span class="menu-status" id="paletteModeLabel">未开启</span>
+        </button>
+        <button class="menu-item" id="btnRetakeTest">
+          <span>花艺人格测试</span>
+          <span class="menu-status">重测</span>
+        </button>
+        <button class="menu-item" id="btnBreeze">
+          <span>微风轻拂</span>
+          <span class="menu-status">摇曳</span>
+        </button>
+        <button class="menu-item" id="btnSound">
+          <span>背景音效</span>
+          <span class="menu-status" id="soundIcon">开启</span>
+        </button>
+      </div>
+
+      <!-- Famous Painting Palette Banner -->
+      <div class="palette-banner hidden" id="paletteBanner">
+        <div class="palette-top">
+          <div>
+            <strong class="palette-name" id="paletteName">梵高《向日葵》</strong>
+            <span class="palette-sub" id="paletteSub">炽热金黄与麦田暖意</span>
+          </div>
+          <div class="palette-actions">
+            <button class="mini-pill" id="btnNextPalette">换幅名画</button>
+            <button class="mini-pill" id="btnClosePalette">退出</button>
+          </div>
+        </div>
+        <div class="palette-bottom">
+          <div class="swatch-row" id="swatchRow"></div>
+          <span class="palette-progress" id="paletteProgress">已点亮 0/5</span>
+        </div>
+      </div>
+
+      <!-- Florist Order Banner -->
+      <div class="order-banner hidden" id="orderBanner">
+        <div class="order-top">
+          <div class="order-customer">
+            <span class="order-avatar" id="orderAvatar">客</span>
+            <div>
+              <div class="order-title-row">
+                <strong id="orderCustomerName">小满的订单</strong>
+                <span class="order-badge" id="orderScoreBadge">已完成 0 单</span>
+              </div>
+              <p class="order-desc" id="orderDesc"></p>
+            </div>
+          </div>
+        </div>
+        <div class="order-bottom">
+          <div class="order-checks" id="orderChecks"></div>
+          <div class="order-actions">
+            <button class="mini-pill" id="btnNextOrder" title="换一个订单">换一单</button>
+            <button class="mini-pill submit" id="btnSubmitOrder">提交</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visual Picker Popover (Containers / Backgrounds) -->
+      <div class="picker-popover hidden" id="pickerPopover">
+        <div class="picker-header">
+          <span id="pickerTitle">选择容器</span>
+          <button class="picker-close" id="btnClosePicker" aria-label="关闭">✕</button>
+        </div>
+        <div class="picker-grid" id="pickerGrid"></div>
+      </div>
+
+      <!-- Botanical Info & Flower Language Card -->
+      <div class="botanical-card hidden" id="botanicalCard">
+        <div class="botanical-head">
+          <span class="botanical-name" id="botanicalName">向日葵</span>
+          <span class="botanical-lang" id="botanicalLang">花语：沉默的爱与向阳而生</span>
+          <button class="botanical-close" id="btnCloseBotanical" aria-label="关闭介绍">✕</button>
+        </div>
+        <p class="botanical-intro" id="botanicalIntro"></p>
+      </div>
+
+      <!-- Hint Toast -->
+      <div class="hint-toast" id="hintToast">点击下方植物插进容器，拖动花朵或右上角 ↻ 旋转缩放</div>
+
+      <!-- Arrangement Area -->
+      <div class="arrangement-layer" id="arrangementLayer">
+        <img class="vase-img vase-back" id="vaseBack" alt="容器底层" draggable="false" />
+        <div class="flowers-container" id="flowersContainer"></div>
+        <img class="vase-img vase-front" id="vaseFront" alt="容器前景遮罩" draggable="false" />
+      </div>
+
+      <!-- Selected Flower Floating Controls (5 clean actions) -->
+      <div class="flower-toolbar hidden" id="flowerToolbar">
+        <button class="tool-btn" data-action="trim" title="修剪花茎">✂</button>
+        <button class="tool-btn" data-action="flip-x" title="水平镜像">⇄</button>
+        <button class="tool-btn" data-action="layer-up" title="移到前一层">⬆</button>
+        <button class="tool-btn" data-action="layer-down" title="移到后一层">⬇</button>
+        <button class="tool-btn danger" data-action="delete" title="移除">✕</button>
+      </div>
+
+      <!-- Bottom Plant Tray -->
+      <section class="tray-wrapper" aria-label="植物选择栏">
+        <div class="tray-header">
+          <div class="category-tabs" id="categoryTabs">
+            <button class="cat-tab active" data-cat="all">全部(26)</button>
+            <button class="cat-tab" data-cat="flower">花朵</button>
+            <button class="cat-tab" data-cat="grass">观赏草与叶</button>
+            <button class="cat-tab" data-cat="dried">果枝干花</button>
+          </div>
+          <span class="tray-count" id="auraBadge" title="实时感应你的花束气质">气质：静谧初生</span>
+          <span class="tray-count" id="stemCount">已插 0 支</span>
+        </div>
+        <div class="tray-scroll-row">
+          <button class="scroll-arrow" id="btnTrayLeft" aria-label="向左滑动">‹</button>
+          <div class="flower-tray" id="flowerTray"></div>
+          <button class="scroll-arrow" id="btnTrayRight" aria-label="向右滑动">›</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Save Card Modal -->
+  <div class="modal-backdrop hidden" id="cardModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>你的专属花束卡片</h3>
+        <button class="close-btn" id="btnCloseModal" aria-label="关闭">✕</button>
+      </div>
+      <div class="mbti-pill-box" id="cardMbtiBox">
+        <span class="mbti-code" id="cardMbtiCode">INFP · 旷野芦苇诗人</span>
+        <p class="mbti-desc" id="cardMbtiDesc"></p>
+      </div>
+      <div class="card-preview-wrap">
+        <canvas id="cardCanvas" width="720" height="1080" style="display:none"></canvas>
+        <img id="cardPreviewImg" alt="花束明信片预览" />
+      </div>
+      <p class="save-tip">手机端可直接长按上方图片保存，电脑端点击下方按钮下载</p>
+      <div class="note-editor">
+        <label for="cardNoteInput">写一句花语或心情：</label>
+        <div class="note-row">
+          <input type="text" id="cardNoteInput" maxlength="26" placeholder="把温柔插进日常里" />
+          <button class="mini-btn" id="btnRandomNote" title="换一句">换一句</button>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="pill-btn primary full" id="btnDownloadCard">保存高清图片</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Result Modal -->
+  <div class="modal-backdrop hidden" id="orderResultModal">
+    <div class="modal-card result-card">
+      <div class="modal-header">
+        <h3 id="resultTitle">客人收到了花束</h3>
+        <button class="close-btn" id="btnCloseResult" aria-label="关闭">✕</button>
+      </div>
+      <div class="result-stars" id="resultStars">★★★</div>
+      <p class="result-reply" id="resultReply"></p>
+      <div class="result-actions">
+        <button class="pill-btn" id="btnResultCard">生成纪念卡片</button>
+        <button class="pill-btn primary" id="btnResultNext">继续接下一单</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3-Step Intro Atmosphere Test Modal -->
+  <div class="modal-backdrop hidden" id="introModal">
+    <div class="modal-card intro-card">
+      <div class="intro-progress" id="introStepLabel">STEP 1 / 3 · 今日花店氛围</div>
+      <h3 class="intro-question" id="introQuestion">推开花店门，你今天更想坐在哪个角落？</h3>
+      <div class="intro-options" id="introOptions"></div>
+      <button class="intro-skip" id="btnSkipIntro" type="button">跳过，直接自由插花</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
