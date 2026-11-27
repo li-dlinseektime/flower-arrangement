@@ -879,6 +879,193 @@ body {
   border: 1px solid rgba(125, 107, 93, 0.14);
 }
 
+/* Card Modal Tabs & Export Templates */
+.card-mode-tabs {
+  display: flex;
+  gap: 6px;
+}
+
+.card-tab {
+  border: none;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  background: #ebe2d4;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.card-tab.active {
+  background: var(--sage);
+  color: #fff;
+}
+
+.template-pills {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.tpl-pill {
+  flex: 1;
+  height: 28px;
+  border: 1.5px solid rgba(125, 107, 93, 0.18);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink-soft);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tpl-pill.active {
+  border-color: var(--sage);
+  background: #e6efe1;
+  color: var(--sage-dark);
+}
+
+#cardViewPostcard.hidden,
+#cardViewReport.hidden,
+#noteEditorBox.hidden {
+  display: none;
+}
+
+/* Deep 16-Personality Report */
+.mbti-contrast {
+  margin: 6px 0 0;
+  padding: 5px 8px;
+  border-radius: 8px;
+  background: #fdf3e7;
+  color: #8c5d30;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.mbti-contrast.hidden {
+  display: none;
+}
+
+.mbti-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  background: #fff;
+  border-radius: 12px;
+  padding: 11px 12px;
+  margin-bottom: 10px;
+  border: 1px solid rgba(125, 107, 93, 0.14);
+}
+
+.mbti-bar-row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.mbti-bar-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.mbti-bar-labels span.muted {
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+
+.mbti-bar-track {
+  position: relative;
+  height: 7px;
+  border-radius: 999px;
+  background: #efe7da;
+  overflow: hidden;
+}
+
+.mbti-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--sage);
+  transition: width 0.3s ease;
+}
+
+.mbti-match-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #f4f8f1;
+  border: 1.5px solid rgba(124, 144, 112, 0.28);
+  border-radius: 12px;
+  padding: 9px 11px;
+  margin-bottom: 12px;
+}
+
+.match-label {
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+
+.match-value {
+  font-size: 12.5px;
+  color: var(--sage-dark);
+}
+
+/* 4x4 MBTI Collection Dex */
+.dex-card {
+  max-width: 390px;
+}
+
+.dex-sub {
+  margin: 0 0 10px;
+  font-size: 11.5px;
+  color: var(--ink-soft);
+}
+
+.dex-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+  max-height: 58vh;
+  overflow-y: auto;
+}
+
+.dex-cell {
+  border-radius: 10px;
+  padding: 8px 4px;
+  text-align: center;
+  background: #f1e9dc;
+  border: 1.5px solid rgba(125, 107, 93, 0.14);
+  opacity: 0.6;
+}
+
+.dex-cell.unlocked {
+  background: #fff;
+  border-color: var(--sage);
+  opacity: 1;
+  box-shadow: 0 2px 8px rgba(124, 144, 112, 0.16);
+}
+
+.dex-cell-code {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+
+.dex-cell.unlocked .dex-cell-code {
+  color: var(--sage-dark);
+}
+
+.dex-cell-title {
+  display: block;
+  font-size: 10px;
+  color: var(--ink-soft);
+  line-height: 1.25;
+}
+
 .tray-scroll-row {
   display: flex;
   align-items: center;

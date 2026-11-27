@@ -52,6 +52,10 @@
           <span>花艺人格测试</span>
           <span class="menu-status">重测</span>
         </button>
+        <button class="menu-item" id="btnOpenDex">
+          <span>16人格图鉴</span>
+          <span class="menu-status" id="dexProgressLabel">0/16</span>
+        </button>
         <button class="menu-item" id="btnBreeze">
           <span>微风轻拂</span>
           <span class="menu-status">摇曳</span>
@@ -192,28 +196,54 @@
   <div class="modal-backdrop hidden" id="cardModal">
     <div class="modal-card">
       <div class="modal-header">
-        <h3>你的专属花束卡片</h3>
+        <div class="card-mode-tabs" id="cardViewTabs">
+          <button class="card-tab active" data-view="postcard" type="button">明信片</button>
+          <button class="card-tab" data-view="report" type="button">人格报告</button>
+        </div>
         <button class="close-btn" id="btnCloseModal" aria-label="关闭">✕</button>
       </div>
-      <div class="mbti-pill-box" id="cardMbtiBox">
-        <span class="mbti-code" id="cardMbtiCode">INFP · 旷野芦苇诗人</span>
-        <p class="mbti-desc" id="cardMbtiDesc"></p>
-      </div>
-      <div class="card-preview-wrap">
-        <canvas id="cardCanvas" width="720" height="1080" style="display:none"></canvas>
-        <img id="cardPreviewImg" alt="花束明信片预览" />
-      </div>
-      <p class="save-tip">手机端可直接长按上方图片保存，电脑端点击下方按钮下载</p>
-      <div class="note-editor">
-        <label for="cardNoteInput">写一句花语或心情：</label>
-        <div class="note-row">
-          <input type="text" id="cardNoteInput" maxlength="26" placeholder="把温柔插进日常里" />
-          <button class="mini-btn" id="btnRandomNote" title="换一句">换一句</button>
+
+      <!-- View 1: Postcard & Wallpaper Export -->
+      <div id="cardViewPostcard">
+        <div class="template-pills" id="cardTemplatePills">
+          <button class="tpl-pill active" data-tpl="journal" type="button">手账卡片</button>
+          <button class="tpl-pill" data-tpl="gallery" type="button">美术馆展签</button>
+          <button class="tpl-pill" data-tpl="wallpaper" type="button">手机壁纸</button>
+        </div>
+        <div class="card-preview-wrap">
+          <canvas id="cardCanvas" width="720" height="1080" style="display:none"></canvas>
+          <img id="cardPreviewImg" alt="花束明信片预览" />
+        </div>
+        <p class="save-tip">手机端可直接长按上方图片保存，电脑端点击下方按钮下载</p>
+        <div class="note-editor" id="noteEditorBox">
+          <label for="cardNoteInput">写一句花语或心情：</label>
+          <div class="note-row">
+            <input type="text" id="cardNoteInput" maxlength="26" placeholder="把温柔插进日常里" />
+            <button class="mini-btn" id="btnRandomNote" title="换一句">换一句</button>
+          </div>
+        </div>
+        <div class="modal-actions modal-actions-row">
+          <button class="pill-btn" id="btnCardToGift">生成送花链接</button>
+          <button class="pill-btn primary" id="btnDownloadCard">保存高清图片</button>
         </div>
       </div>
-      <div class="modal-actions modal-actions-row">
-        <button class="pill-btn" id="btnCardToGift">生成送花链接</button>
-        <button class="pill-btn primary" id="btnDownloadCard">保存高清图片</button>
+
+      <!-- View 2: Deep 16-Personality Report -->
+      <div id="cardViewReport" class="hidden">
+        <div class="mbti-pill-box" id="cardMbtiBox">
+          <span class="mbti-code" id="cardMbtiCode">INFP · 旷野芦苇诗人</span>
+          <p class="mbti-desc" id="cardMbtiDesc"></p>
+          <p class="mbti-contrast hidden" id="cardMbtiContrast"></p>
+        </div>
+        <div class="mbti-bars" id="mbtiBars"></div>
+        <div class="mbti-match-box">
+          <span class="match-label">最佳花艺灵魂搭子</span>
+          <strong class="match-value" id="cardMbtiMatch">ENFJ · 暖阳花束主理人</strong>
+        </div>
+        <div class="modal-actions modal-actions-row">
+          <button class="pill-btn" id="btnReportToDex">查看 16 人格图鉴</button>
+          <button class="pill-btn primary" id="btnReportToGift">送花给搭子</button>
+        </div>
       </div>
     </div>
   </div>
@@ -276,6 +306,18 @@
       <h3 class="gift-receive-title" id="giftReceiveFrom">有人为你亲手搭配了一束花</h3>
       <p class="gift-receive-msg" id="giftReceiveMsg"></p>
       <button class="pill-btn primary full" id="btnUnwrapGift">拆开看看</button>
+    </div>
+  </div>
+
+  <!-- 16-Personality Collection Dex Modal -->
+  <div class="modal-backdrop hidden" id="mbtiDexModal">
+    <div class="modal-card dex-card">
+      <div class="modal-header">
+        <h3>16 花艺人格图鉴（<span id="dexCountNum">0</span>/16）</h3>
+        <button class="close-btn" id="btnCloseDex" aria-label="关闭">✕</button>
+      </div>
+      <p class="dex-sub">插出不同风格的花束并打开卡片，即可点亮对应的人格徽章</p>
+      <div class="dex-grid" id="dexGrid"></div>
     </div>
   </div>
 

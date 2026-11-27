@@ -100,22 +100,22 @@ const NOTES = [
 ];
 
 const MBTI_PROFILES = {
-  INFP: { title: "旷野芦苇诗人", aura: "松弛 · 旷野浪漫", desc: "你习惯把心事藏在风吹过的草穗里，看似安静，内心却有一整座温柔的秘密花园。" },
-  ENFP: { title: "向日葵发光体", aura: "明媚 · 自由跳跃", desc: "永远对世界保持好奇与热忱，哪怕只是一束随手插的小花，也要自带阳光。" },
-  INFJ: { title: "暮色银莲观察者", aura: "深邃 · 温柔留白", desc: "克制而深情，懂得欣赏留白与细节，总能一眼看出花束里最安静的灵魂。" },
-  ENFJ: { title: "暖阳花束主理人", aura: "温暖 · 治愈共情", desc: "天生懂得照料别人的情绪，你的每一束花都像一封写给世界的温柔回信。" },
-  INTJ: { title: "极简马蹄莲建筑师", aura: "克制 · 极简秩序", desc: "不爱繁复堆砌，追求线条、高度与留白的精准平衡，高级感藏在克制里。" },
-  ENTJ: { title: "酒红牡丹策展人", aura: "果断 · 浓烈主调", desc: "有主见又大气，敢用最浓烈的主花定调，把每一支配草都安排在恰当的位置。" },
-  INTP: { title: "植物标本学者", aura: "奇趣 · 独立结构", desc: "比起大众审美，你更着迷于少见叶材与独特结构的组合，自在又独立。" },
-  ENTP: { title: "奇思妙想花艺玩家", aura: "灵动 · 打破常规", desc: "从不被规则束缚，总能把看似不搭的花与草玩出令人惊喜的新花样。" },
-  ISFJ: { title: "法式洋甘菊守护者", aura: "恬淡 · 安稳日常", desc: "细腻、温和而长情，偏爱柔和耐看的色调，把平淡日子插出安稳的仪式感。" },
-  ESFJ: { title: "粉玫瑰派对主人", aura: "丰盈 · 浪漫满怀", desc: "温暖又合群，喜欢饱满丰盈的花束，总想把最好的祝福包进丝带里送给身边人。" },
-  ISTJ: { title: "陶罐尤加利匠人", aura: "沉稳 · 经典秩序", desc: "沉稳可靠，尊重经典与秩序，哪怕只有三五支花也能插得端正又耐看。" },
-  ESTJ: { title: "经典玫瑰陈列师", aura: "利落 · 主次分明", desc: "讲究主次分明与清晰结构，你的作品总是大气、利落、绝不拖泥带水。" },
-  ISFP: { title: "林间蕨叶漫游者", aura: "随性 · 自然呼吸", desc: "对色彩与质感有天生的敏锐，随手一放的弧度，都是此时此刻最真实的心境。" },
-  ESFP: { title: "黄金球造梦家", aura: "鲜活 · 明亮欢喜", desc: "热爱明亮色彩与饱满生命力，有你在的花店永远充满笑声与雀跃。" },
-  ISTP: { title: "冷调玻璃调香师", aura: "清冷 · 利落松弛", desc: "话不多但极有审美，偏爱干净利落的枝条与透明容器，越简单越有力量。" },
-  ESTP: { title: "热带龟背竹冒险家", aura: "张力 · 热烈直接", desc: "鲜明、直接、充满张力，敢于打破常规，让整瓶花瞬间成为视觉焦点。" },
+  INFP: { title: "旷野芦苇诗人", match: "ENFJ · 暖阳花束主理人", aura: "松弛 · 旷野浪漫", desc: "你习惯把心事藏在风吹过的草穗里，看似安静，内心却有一整座温柔的秘密花园。" },
+  ENFP: { title: "向日葵发光体", match: "INFJ · 暮色银莲观察者", aura: "明媚 · 自由跳跃", desc: "永远对世界保持好奇与热忱，哪怕只是一束随手插的小花，也要自带阳光。" },
+  INFJ: { title: "暮色银莲观察者", match: "ENFP · 向日葵发光体", aura: "深邃 · 温柔留白", desc: "克制而深情，懂得欣赏留白与细节，总能一眼看出花束里最安静的灵魂。" },
+  ENFJ: { title: "暖阳花束主理人", match: "INFP · 旷野芦苇诗人", aura: "温暖 · 治愈共情", desc: "天生懂得照料别人的情绪，你的每一束花都像一封写给世界的温柔回信。" },
+  INTJ: { title: "极简马蹄莲建筑师", match: "ENTP · 奇思妙想花艺玩家", aura: "克制 · 极简秩序", desc: "不爱繁复堆砌，追求线条、高度与留白的精准平衡，高级感藏在克制里。" },
+  ENTJ: { title: "酒红牡丹策展人", match: "INTP · 植物标本学者", aura: "果断 · 浓烈主调", desc: "有主见又大气，敢用最浓烈的主花定调，把每一支配草都安排在恰当的位置。" },
+  INTP: { title: "植物标本学者", match: "ENTJ · 酒红牡丹策展人", aura: "奇趣 · 独立结构", desc: "比起大众审美，你更着迷于少见叶材与独特结构的组合，自在又独立。" },
+  ENTP: { title: "奇思妙想花艺玩家", match: "INTJ · 极简马蹄莲建筑师", aura: "灵动 · 打破常规", desc: "从不被规则束缚，总能把看似不搭的花与草玩出令人惊喜的新花样。" },
+  ISFJ: { title: "法式洋甘菊守护者", match: "ESFP · 黄金球造梦家", aura: "恬淡 · 安稳日常", desc: "细腻、温和而长情，偏爱柔和耐看的色调，把平淡日子插出安稳的仪式感。" },
+  ESFJ: { title: "粉玫瑰派对主人", match: "ISFP · 林间蕨叶漫游者", aura: "丰盈 · 浪漫满怀", desc: "温暖又合群，喜欢饱满丰盈的花束，总想把最好的祝福包进丝带里送给身边人。" },
+  ISTJ: { title: "陶罐尤加利匠人", match: "ESFP · 黄金球造梦家", aura: "沉稳 · 经典秩序", desc: "沉稳可靠，尊重经典与秩序，哪怕只有三五支花也能插得端正又耐看。" },
+  ESTJ: { title: "经典玫瑰陈列师", match: "ISTP · 冷调玻璃调香师", aura: "利落 · 主次分明", desc: "讲究主次分明与清晰结构，你的作品总是大气、利落、绝不拖泥带水。" },
+  ISFP: { title: "林间蕨叶漫游者", match: "ESFJ · 粉玫瑰派对主人", aura: "随性 · 自然呼吸", desc: "对色彩与质感有天生的敏锐，随手一放的弧度，都是此时此刻最真实的心境。" },
+  ESFP: { title: "黄金球造梦家", match: "ISFJ · 法式洋甘菊守护者", aura: "鲜活 · 明亮欢喜", desc: "热爱明亮色彩与饱满生命力，有你在的花店永远充满笑声与雀跃。" },
+  ISTP: { title: "冷调玻璃调香师", match: "ESTJ · 经典玫瑰陈列师", aura: "清冷 · 利落松弛", desc: "话不多但极有审美，偏爱干净利落的枝条与透明容器，越简单越有力量。" },
+  ESTP: { title: "热带龟背竹冒险家", match: "ISFJ · 法式洋甘菊守护者", aura: "张力 · 热烈直接", desc: "鲜明、直接、充满张力，敢于打破常规，让整瓶花瞬间成为视觉焦点。" },
 };
 
 const INTRO_STEPS = [
@@ -237,6 +237,8 @@ const state = {
   paletteIndex: 0,
   introDone: false,
   introTraits: { ei: 0, sn: 0, tf: 0 },
+  unlockedMbti: [],
+  cardTemplate: "journal",
 };
 
 const undoStack = [];
@@ -258,13 +260,29 @@ const flowerToolbar = document.getElementById("flowerToolbar");
 const auraBadge = document.getElementById("auraBadge");
 const stemCountEl = document.getElementById("stemCount");
 const btnRetakeTest = document.getElementById("btnRetakeTest");
+const btnOpenDex = document.getElementById("btnOpenDex");
+const dexProgressLabel = document.getElementById("dexProgressLabel");
+const mbtiDexModal = document.getElementById("mbtiDexModal");
+const btnCloseDex = document.getElementById("btnCloseDex");
+const dexCountNum = document.getElementById("dexCountNum");
+const dexGrid = document.getElementById("dexGrid");
 const introModal = document.getElementById("introModal");
 const introStepLabel = document.getElementById("introStepLabel");
 const introQuestion = document.getElementById("introQuestion");
 const introOptions = document.getElementById("introOptions");
 const btnSkipIntro = document.getElementById("btnSkipIntro");
+const cardViewTabs = document.getElementById("cardViewTabs");
+const cardViewPostcard = document.getElementById("cardViewPostcard");
+const cardViewReport = document.getElementById("cardViewReport");
+const cardTemplatePills = document.getElementById("cardTemplatePills");
+const noteEditorBox = document.getElementById("noteEditorBox");
 const cardMbtiCode = document.getElementById("cardMbtiCode");
 const cardMbtiDesc = document.getElementById("cardMbtiDesc");
+const cardMbtiContrast = document.getElementById("cardMbtiContrast");
+const mbtiBars = document.getElementById("mbtiBars");
+const cardMbtiMatch = document.getElementById("cardMbtiMatch");
+const btnReportToDex = document.getElementById("btnReportToDex");
+const btnReportToGift = document.getElementById("btnReportToGift");
 const hintToast = document.getElementById("hintToast");
 const btnSwitchVase = document.getElementById("btnSwitchVase");
 const btnSwitchBg = document.getElementById("btnSwitchBg");
@@ -377,6 +395,7 @@ function saveState() {
         completedOrders: state.completedOrders,
         introDone: state.introDone,
         introTraits: state.introTraits,
+        unlockedMbti: state.unlockedMbti,
       })
     );
   } catch {
@@ -418,6 +437,9 @@ function loadState() {
     }
     if (data.introTraits && typeof data.introTraits === "object") {
       state.introTraits = data.introTraits;
+    }
+    if (Array.isArray(data.unlockedMbti)) {
+      state.unlockedMbti = data.unlockedMbti;
     }
   } catch {
     // Ignore invalid saved state
@@ -1157,16 +1179,24 @@ async function renderPostcard() {
   const H = cardCanvas.height;
   ctx.clearRect(0, 0, W, H);
 
-  ctx.fillStyle = "#FAF5EC";
+  const tpl = state.cardTemplate || "journal";
+  const isWallpaper = tpl === "wallpaper";
+  const isGallery = tpl === "gallery";
+
+  ctx.fillStyle = isGallery ? "#FFFFFF" : "#FAF5EC";
   ctx.fillRect(0, 0, W, H);
 
-  const pad = 34;
+  const pad = isWallpaper ? 0 : isGallery ? 46 : 34;
   const artW = W - pad * 2;
-  const artH = H - 170;
+  const artH = isWallpaper ? H : isGallery ? H - 230 : H - 170;
 
   ctx.save();
   ctx.beginPath();
-  ctx.roundRect(pad, pad, artW, artH, 20);
+  if (isWallpaper) {
+    ctx.rect(0, 0, W, H);
+  } else {
+    ctx.roundRect(pad, pad, artW, artH, isGallery ? 6 : 20);
+  }
   ctx.clip();
 
   // 1. Active Background
@@ -1254,38 +1284,71 @@ async function renderPostcard() {
   }
   ctx.restore();
 
-  // 5. Postcard Footer Note, MBTI & Date
+  // 5. Postcard Footer (by template)
   const mbti = computeMbtiProfile();
   const note = cardNoteInput.value.trim() || NOTES[0];
-  ctx.fillStyle = "#4A3B32";
-  ctx.font = "600 26px 'PingFang SC', 'Microsoft YaHei', sans-serif";
-  ctx.textAlign = "center";
-  ctx.fillText(`“ ${note} ”`, W / 2, H - 84);
-
   const today = new Date();
-  const dateStr = `${today.getFullYear()}.${String(today.getMonth() + 1).padStart(2, "0")}.${String(
-    today.getDate()
-  ).padStart(2, "0")}  ·  ${mbti.code} ${mbti.title}`;
-  ctx.fillStyle = "#6F8364";
-  ctx.font = "600 18px 'PingFang SC', 'Microsoft YaHei', sans-serif";
-  ctx.fillText(dateStr, W / 2, H - 40);
+  const datePart = `${today.getFullYear()}.${String(today.getMonth() + 1).padStart(
+    2,
+    "0"
+  )}.${String(today.getDate()).padStart(2, "0")}`;
+
+  if (isGallery) {
+    // Museum gallery exhibition label style
+    ctx.fillStyle = "#2E2620";
+    ctx.font = "700 24px 'PingFang SC', 'Microsoft YaHei', sans-serif";
+    ctx.textAlign = "left";
+    ctx.fillText(`${mbti.code} · ${mbti.title}`, pad, H - 134);
+
+    ctx.fillStyle = "#7D6B5D";
+    ctx.font = "400 18px 'PingFang SC', 'Microsoft YaHei', sans-serif";
+    ctx.fillText(`“ ${note} ”`, pad, H - 98);
+
+    ctx.fillStyle = "#9C8B7D";
+    ctx.font = "400 15px 'PingFang SC', 'Microsoft YaHei', sans-serif";
+    ctx.fillText(`NO.${String(state.stems.length).padStart(2, "0")}  |  ${datePart}  ·  一束温柔花艺展`, pad, H - 56);
+
+    // Subtle 4-dot spectrum on right side of gallery label
+    const barColors = ["#E9A825", "#8FB5DC", "#7C9070", "#D98A6C"];
+    barColors.forEach((hex, idx) => {
+      ctx.beginPath();
+      ctx.arc(W - pad - (3 - idx) * 20 - 8, H - 62, 6, 0, Math.PI * 2);
+      ctx.fillStyle = hex;
+      ctx.fill();
+    });
+  } else if (!isWallpaper) {
+    ctx.fillStyle = "#4A3B32";
+    ctx.font = "600 26px 'PingFang SC', 'Microsoft YaHei', sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText(`“ ${note} ”`, W / 2, H - 84);
+
+    ctx.fillStyle = "#6F8364";
+    ctx.font = "600 18px 'PingFang SC', 'Microsoft YaHei', sans-serif";
+    ctx.fillText(`${datePart}  ·  ${mbti.code} ${mbti.title}`, W / 2, H - 40);
+  }
 
   cardPreviewImg.src = cardCanvas.toDataURL("image/png");
 }
 
 // 16-Personality Live Calculation (40% Intro + 60% Arrangement Behavior)
+function toPct(score, maxAbs = 5) {
+  const clamped = Math.max(-maxAbs, Math.min(maxAbs, score));
+  return Math.round(50 + (clamped / maxAbs) * 42);
+}
+
 function computeMbtiProfile() {
   let ei = (state.introTraits?.ei || 0) * 0.8;
   let sn = (state.introTraits?.sn || 0) * 0.8;
   let tf = (state.introTraits?.tf || 0) * 0.8;
   let jp = 0;
 
-  const container = CONTAINERS[state.containerIndex];
+  const container = CONTAINERS[state.containerIndex] || { isWrap: false };
   tf += container.isWrap ? -1.4 : 1.4; // Wrap -> F, Vase -> T
   ei += state.bgIndex === 0 ? 0.6 : -0.6;
 
   let rotSpread = 0;
   let flipCount = 0;
+  let warmCount = 0;
   const uniqueIds = new Set();
 
   state.stems.forEach((s) => {
@@ -1295,7 +1358,10 @@ function computeMbtiProfile() {
 
     const f = FLOWERS.find((item) => item.id === s.flowerId);
     if (!f) return;
-    if (f.tags.includes("warm") || f.tags.includes("romantic")) ei += 0.65;
+    if (f.tags.includes("warm") || f.tags.includes("romantic")) {
+      ei += 0.65;
+      warmCount += 1;
+    }
     if (f.tags.includes("cool") || f.tags.includes("autumn")) ei -= 0.65;
     if (f.tags.includes("grass") || f.tags.includes("airy")) sn -= 0.75;
     if (f.tags.includes("bloom")) sn += 0.55;
@@ -1305,7 +1371,6 @@ function computeMbtiProfile() {
 
   if (state.stems.length > 0) {
     const avgRot = rotSpread / state.stems.length;
-    // Orderly low-angle symmetry -> J (+), eclectic multi-variety & tilted -> P (-)
     jp += state.stems.length <= 5 ? 0.8 : -0.8;
     jp += avgRot < 15 ? 1.0 : -1.0;
     jp += uniqueIds.size <= 3 ? 0.5 : -0.6;
@@ -1318,7 +1383,85 @@ function computeMbtiProfile() {
     (tf >= 0 ? "T" : "F") +
     (jp >= 0 ? "J" : "P");
   const profile = MBTI_PROFILES[code] || MBTI_PROFILES.INFP;
-  return { code, ...profile };
+
+  // Contrast easter egg when intro preference diverges from actual bouquet
+  let contrastEgg = "";
+  if (state.introTraits?.ei < 0 && warmCount >= 2 && ei > 0) {
+    contrastEgg = "反差彩蛋：虽然偏爱安静的暮色角落，你心里却悄悄种进了一整个夏天的太阳。";
+  } else if (state.introTraits?.ei > 0 && ei < -0.5) {
+    contrastEgg = "反差彩蛋：原本选择了明亮晨光，最后却插出了一束克制沉静的冷调诗意。";
+  } else if (state.introTraits?.sn > 0 && sn < -0.8) {
+    contrastEgg = "反差彩蛋：嘴上说要选经典主花，手却诚实地抓起了一大把风吹野草。";
+  }
+
+  return {
+    code,
+    ...profile,
+    contrastEgg,
+    dims: [
+      { left: "静谧 I", right: "热烈 E", pctRight: toPct(ei) },
+      { left: "旷野 N", right: "经典 S", pctRight: toPct(sn) },
+      { left: "感性 F", right: "秩序 T", pctRight: toPct(tf) },
+      { left: "松弛 P", right: "克制 J", pctRight: toPct(jp) },
+    ],
+  };
+}
+
+function unlockMbti(code) {
+  if (!state.unlockedMbti.includes(code)) {
+    state.unlockedMbti.push(code);
+    saveState();
+  }
+  const count = state.unlockedMbti.length;
+  if (dexProgressLabel) dexProgressLabel.textContent = `${count}/16`;
+  if (dexCountNum) dexCountNum.textContent = String(count);
+}
+
+function renderMbtiReport(mbti) {
+  cardMbtiCode.textContent = `${mbti.code} · ${mbti.title}`;
+  cardMbtiDesc.textContent = mbti.desc;
+  cardMbtiMatch.textContent = mbti.match;
+
+  if (mbti.contrastEgg) {
+    cardMbtiContrast.textContent = mbti.contrastEgg;
+    cardMbtiContrast.classList.remove("hidden");
+  } else {
+    cardMbtiContrast.classList.add("hidden");
+  }
+
+  mbtiBars.innerHTML = mbti.dims
+    .map((d) => {
+      const leftPct = 100 - d.pctRight;
+      const rightDominant = d.pctRight >= 50;
+      return `
+        <div class="mbti-bar-row">
+          <div class="mbti-bar-labels">
+            <span class="${!rightDominant ? "" : "muted"}">${d.left} ${leftPct}%</span>
+            <span class="${rightDominant ? "" : "muted"}">${d.pctRight}% ${d.right}</span>
+          </div>
+          <div class="mbti-bar-track">
+            <div class="mbti-bar-fill" style="width:${d.pctRight}%"></div>
+          </div>
+        </div>`;
+    })
+    .join("");
+}
+
+function renderMbtiDex() {
+  const keys = Object.keys(MBTI_PROFILES);
+  dexCountNum.textContent = String(state.unlockedMbti.length);
+  dexProgressLabel.textContent = `${state.unlockedMbti.length}/16`;
+  dexGrid.innerHTML = keys
+    .map((code) => {
+      const unlocked = state.unlockedMbti.includes(code);
+      const p = MBTI_PROFILES[code];
+      return `
+        <div class="dex-cell${unlocked ? " unlocked" : ""}">
+          <span class="dex-cell-code">${code}</span>
+          <span class="dex-cell-title">${unlocked ? p.title : "待解锁"}</span>
+        </div>`;
+    })
+    .join("");
 }
 
 function updateAuraBadge() {
@@ -1384,10 +1527,57 @@ btnSkipIntro.addEventListener("click", () => {
   saveState();
 });
 
+function switchCardView(view) {
+  cardViewTabs.querySelectorAll(".card-tab").forEach((t) => {
+    t.classList.toggle("active", t.dataset.view === view);
+  });
+  cardViewPostcard.classList.toggle("hidden", view !== "postcard");
+  cardViewReport.classList.toggle("hidden", view !== "report");
+}
+
+cardViewTabs.addEventListener("click", (e) => {
+  const tab = e.target.closest(".card-tab");
+  if (!tab) return;
+  switchCardView(tab.dataset.view);
+});
+
+cardTemplatePills.addEventListener("click", (e) => {
+  const pill = e.target.closest(".tpl-pill");
+  if (!pill) return;
+  state.cardTemplate = pill.dataset.tpl;
+  cardTemplatePills.querySelectorAll(".tpl-pill").forEach((p) => {
+    p.classList.toggle("active", p === pill);
+  });
+  noteEditorBox.classList.toggle("hidden", state.cardTemplate === "wallpaper");
+  renderPostcard();
+});
+
+btnOpenDex.addEventListener("click", () => {
+  moreMenuPopover.classList.add("hidden");
+  renderMbtiDex();
+  mbtiDexModal.classList.remove("hidden");
+});
+
+btnCloseDex.addEventListener("click", () => {
+  mbtiDexModal.classList.add("hidden");
+});
+
+btnReportToDex.addEventListener("click", () => {
+  cardModal.classList.add("hidden");
+  renderMbtiDex();
+  mbtiDexModal.classList.remove("hidden");
+});
+
+btnReportToGift.addEventListener("click", () => {
+  cardModal.classList.add("hidden");
+  openGiftShareModal();
+});
+
 btnSaveCard.addEventListener("click", async () => {
   const mbti = computeMbtiProfile();
-  cardMbtiCode.textContent = `${mbti.code} · ${mbti.title}`;
-  cardMbtiDesc.textContent = mbti.desc;
+  unlockMbti(mbti.code);
+  renderMbtiReport(mbti);
+  switchCardView("postcard");
   if (!cardNoteInput.value) {
     cardNoteInput.value = NOTES[Math.floor(Math.random() * NOTES.length)];
   }
@@ -1604,6 +1794,7 @@ async function init() {
   renderStems();
   renderOrderBanner();
   renderPaletteBanner();
+  renderMbtiDex();
   if (!isGiftView && !state.introDone && state.stems.length === 0) {
     openIntroModal();
   }
