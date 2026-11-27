@@ -318,6 +318,24 @@ const cardPreviewImg = document.getElementById("cardPreviewImg");
 const cardNoteInput = document.getElementById("cardNoteInput");
 const btnRandomNote = document.getElementById("btnRandomNote");
 const btnDownloadCard = document.getElementById("btnDownloadCard");
+const btnCardToGift = document.getElementById("btnCardToGift");
+const btnOpenGiftShare = document.getElementById("btnOpenGiftShare");
+const giftShareModal = document.getElementById("giftShareModal");
+const btnCloseGiftShare = document.getElementById("btnCloseGiftShare");
+const giftSenderInput = document.getElementById("giftSenderInput");
+const giftMsgInput = document.getElementById("giftMsgInput");
+const giftLinkBox = document.getElementById("giftLinkBox");
+const giftUrlOutput = document.getElementById("giftUrlOutput");
+const giftCopyTip = document.getElementById("giftCopyTip");
+const btnCreateGiftLink = document.getElementById("btnCreateGiftLink");
+const giftReceiveModal = document.getElementById("giftReceiveModal");
+const giftReceiveFrom = document.getElementById("giftReceiveFrom");
+const giftReceiveMsg = document.getElementById("giftReceiveMsg");
+const btnUnwrapGift = document.getElementById("btnUnwrapGift");
+const giftBanner = document.getElementById("giftBanner");
+const giftBannerFrom = document.getElementById("giftBannerFrom");
+const giftBannerMsg = document.getElementById("giftBannerMsg");
+const btnMakeMyOwn = document.getElementById("btnMakeMyOwn");
 
 // Web Audio synthesized cozy sounds
 let audioCtx = null;
@@ -1397,6 +1415,171 @@ btnDownloadCard.addEventListener("click", () => {
   link.click();
 });
 
+// Gift Share & Unwrap ("送你一束花" Zero-Backend URL Encoding)
+function toBase64Url(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = "";
+  bytes.forEach((b) => {
+    bin += String.fromCharCode(b);
+  });
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+function fromBase64Url(b64url) {
+  let b64 = b64url.replace(/-/g, "+").replace(/_/g, "/");
+  while (b64.length % 4) b64 += "=";
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i += 1) {
+    bytes[i] = bin.charCodeAt(i);
+  }
+  return new TextDecoder().decode(bytes);
+}
+
+function encodeGiftUrl(senderName, giftMsg) {
+  const compactStems = [...state.stems]
+    .sort((a, b) => a.z - b.z)
+    .map((s) => {
+      const fIdx = FLOWERS.findIndex((f) => f.id === s.flowerId);
+      if (fIdx < 0) return null;
+      return [
+        fIdx,
+        Math.round(s.xPct),
+        Math.round(s.yPct),
+        Math.round(s.rotation),
+        Math.round(s.scale * 100),
+        s.flipX ? 1 : 0,
+        Math.round((s.trim || 0) * 100),
+      ];
+    })
+    .filter(Boolean);
+
+  const payload = {
+    b: state.bgIndex,
+    c: state.containerIndex,
+    r: state.ribbonIndex,
+    n: senderName,
+    m: giftMsg,
+    s: compactStems,
+  };
+  const token = toBase64Url(JSON.stringify(payload));
+  return `${window.location.origin}${window.location.pathname}?gift=${token}`;
+}
+
+function tryLoadGiftFromUrl() {
+  const params = new URLSearchParams(window.location.search);
+  const token = params.get("gift");
+  if (!token) return false;
+  try {
+    const payload = JSON.parse(fromBase64Url(token));
+    if (typeof payload.b === "number" && BACKGROUNDS.length) {
+      state.bgIndex = payload.b % BACKGROUNDS.length;
+    }
+    if (typeof payload.c === "number" && CONTAINERS.length) {
+      state.containerIndex = payload.c % CONTAINERS.length;
+    }
+    if (typeof payload.r === "number" && RIBBONS.length) {
+      state.ribbonIndex = payload.r % RIBBONS.length;
+    }
+    if (Array.isArray(payload.s)) {
+      state.stems = payload.s
+        .map((arr, idx) => {
+          const f = FLOWERS[arr[0]];
+          if (!f) return null;
+          return {
+            id: idx + 1,
+            flowerId: f.id,
+            xPct: arr[1],
+            yPct: arr[2],
+            rotation: arr[3],
+            scale: (arr[4] || 100) / 100,
+            flipX: Boolean(arr[5]),
+            trim: (arr[6] || 0) / 100,
+            z: idx + 1,
+          };
+        })
+        .filter(Boolean);
+      state.nextId = state.stems.length + 1;
+    }
+    state.selectedId = null;
+    state.orderMode = false;
+    state.paletteMode = false;
+
+    const sender = payload.n || "一位想你的人";
+    const msg = payload.m || "送你一束亲手搭配的温柔，愿你今天顺顺利利";
+    giftReceiveFrom.textContent = `${sender} 为你搭配了一束花`;
+    giftReceiveMsg.textContent = `“ ${msg} ”`;
+    giftBannerFrom.textContent = `收到来自 ${sender} 的花礼`;
+    giftBannerMsg.textContent = msg;
+    cardNoteInput.value = msg.slice(0, 26);
+
+    giftReceiveModal.classList.remove("hidden");
+    giftBanner.classList.remove("hidden");
+    hintToast.classList.add("fade-out");
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function openGiftShareModal() {
+  moreMenuPopover.classList.add("hidden");
+  giftLinkBox.classList.add("hidden");
+  giftShareModal.classList.remove("hidden");
+}
+
+btnOpenGiftShare.addEventListener("click", openGiftShareModal);
+btnCardToGift.addEventListener("click", () => {
+  cardModal.classList.add("hidden");
+  openGiftShareModal();
+});
+btnCloseGiftShare.addEventListener("click", () => {
+  giftShareModal.classList.add("hidden");
+});
+
+btnCreateGiftLink.addEventListener("click", async () => {
+  const sender = giftSenderInput.value.trim() || "一位想你的人";
+  const msg = giftMsgInput.value.trim() || "送你一束亲手搭配的温柔，愿你今天顺顺利利";
+  const url = encodeGiftUrl(sender, msg);
+  giftUrlOutput.value = url;
+  giftLinkBox.classList.remove("hidden");
+
+  let copied = false;
+  try {
+    await navigator.clipboard.writeText(url);
+    copied = true;
+  } catch {
+    giftUrlOutput.select();
+    try {
+      copied = document.execCommand("copy");
+    } catch {
+      copied = false;
+    }
+  }
+  giftCopyTip.textContent = copied
+    ? "链接已复制，直接粘贴发给微信好友即可"
+    : "请长按上方链接全选复制，发给好友即可";
+  playTone(640, 0.09, "triangle", 0.06);
+});
+
+btnUnwrapGift.addEventListener("click", () => {
+  giftReceiveModal.classList.add("hidden");
+  btnBreeze.click();
+});
+
+btnMakeMyOwn.addEventListener("click", () => {
+  giftBanner.classList.add("hidden");
+  if (window.history && window.history.replaceState) {
+    window.history.replaceState({}, "", window.location.pathname);
+  }
+  state.stems = [];
+  state.selectedId = null;
+  undoStack.length = 0;
+  btnUndo.disabled = true;
+  renderStems();
+  openIntroModal();
+});
+
 // Init (load modular JSON catalogs first)
 async function init() {
   const [plantsRes, containersRes, scenesRes] = await Promise.all([
@@ -1411,6 +1594,7 @@ async function init() {
   BACKGROUNDS = await scenesRes.json();
 
   loadState();
+  const isGiftView = tryLoadGiftFromUrl();
   renderBg();
   renderContainer();
   categoryTabs.querySelectorAll(".cat-tab").forEach((t) => {
@@ -1420,7 +1604,7 @@ async function init() {
   renderStems();
   renderOrderBanner();
   renderPaletteBanner();
-  if (!state.introDone && state.stems.length === 0) {
+  if (!isGiftView && !state.introDone && state.stems.length === 0) {
     openIntroModal();
   }
 }

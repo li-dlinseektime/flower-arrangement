@@ -751,6 +751,134 @@ body {
   margin: 8px 0 5px;
 }
 
+/* Gift Share & Receive */
+.gift-banner {
+  position: relative;
+  z-index: 33;
+  margin: 4px 12px 0;
+  padding: 8px 11px;
+  border-radius: 14px;
+  background: rgba(250, 245, 236, 0.95);
+  backdrop-filter: blur(10px);
+  border: 1.5px solid rgba(124, 144, 112, 0.35);
+  box-shadow: 0 6px 18px rgba(74, 59, 50, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.gift-banner.hidden {
+  display: none;
+}
+
+.gift-banner-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.gift-banner-text strong {
+  font-size: 12px;
+  color: var(--sage-dark);
+}
+
+.gift-banner-text span {
+  font-size: 11px;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.modal-actions-row {
+  display: flex;
+  gap: 8px;
+}
+
+.modal-actions-row .pill-btn {
+  flex: 1;
+  height: 40px;
+}
+
+.gift-input {
+  width: 100%;
+  height: 36px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(125, 107, 93, 0.25);
+  padding: 0 10px;
+  font-size: 13px;
+  background: #fff;
+  color: var(--ink);
+  outline: none;
+  margin-bottom: 10px;
+}
+
+.gift-input:focus {
+  border-color: var(--sage);
+}
+
+.gift-link-box {
+  margin-bottom: 12px;
+}
+
+.gift-link-box.hidden {
+  display: none;
+}
+
+.gift-link-box input {
+  width: 100%;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px dashed rgba(124, 144, 112, 0.5);
+  background: #f4f8f1;
+  padding: 0 8px;
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+
+.gift-copy-tip {
+  margin: 5px 0 0;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--sage-dark);
+  text-align: center;
+}
+
+.gift-receive-card {
+  text-align: center;
+  padding: 24px 20px;
+}
+
+.gift-seal {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #e6efe1;
+  color: var(--sage-dark);
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.gift-receive-title {
+  margin: 0 0 10px;
+  font-size: 17px;
+  color: var(--ink);
+}
+
+.gift-receive-msg {
+  margin: 0 0 18px;
+  padding: 12px;
+  border-radius: 12px;
+  background: #fff;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  border: 1px solid rgba(125, 107, 93, 0.14);
+}
+
 .tray-scroll-row {
   display: flex;
   align-items: center;

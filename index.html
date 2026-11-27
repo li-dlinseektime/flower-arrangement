@@ -56,10 +56,25 @@
           <span>微风轻拂</span>
           <span class="menu-status">摇曳</span>
         </button>
+        <button class="menu-item" id="btnOpenGiftShare">
+          <span>送花给朋友</span>
+          <span class="menu-status">生成链接</span>
+        </button>
         <button class="menu-item" id="btnSound">
           <span>背景音效</span>
           <span class="menu-status" id="soundIcon">开启</span>
         </button>
+      </div>
+
+      <!-- Received Gift Banner -->
+      <div class="gift-banner hidden" id="giftBanner">
+        <div class="gift-banner-text">
+          <strong id="giftBannerFrom">收到来自朋友的一束花</strong>
+          <span id="giftBannerMsg"></span>
+        </div>
+        <div class="gift-banner-actions">
+          <button class="mini-pill submit" id="btnMakeMyOwn">我也要插一束</button>
+        </div>
       </div>
 
       <!-- Famous Painting Palette Banner -->
@@ -196,8 +211,9 @@
           <button class="mini-btn" id="btnRandomNote" title="换一句">换一句</button>
         </div>
       </div>
-      <div class="modal-actions">
-        <button class="pill-btn primary full" id="btnDownloadCard">保存高清图片</button>
+      <div class="modal-actions modal-actions-row">
+        <button class="pill-btn" id="btnCardToGift">生成送花链接</button>
+        <button class="pill-btn primary" id="btnDownloadCard">保存高清图片</button>
       </div>
     </div>
   </div>
@@ -225,6 +241,41 @@
       <h3 class="intro-question" id="introQuestion">推开花店门，你今天更想坐在哪个角落？</h3>
       <div class="intro-options" id="introOptions"></div>
       <button class="intro-skip" id="btnSkipIntro" type="button">跳过，直接自由插花</button>
+    </div>
+  </div>
+
+  <!-- Gift Share Modal (Sender) -->
+  <div class="modal-backdrop hidden" id="giftShareModal">
+    <div class="modal-card gift-card">
+      <div class="modal-header">
+        <h3>送给朋友一束花</h3>
+        <button class="close-btn" id="btnCloseGiftShare" aria-label="关闭">✕</button>
+      </div>
+      <div class="note-editor">
+        <label for="giftSenderInput">你的署名（可选）：</label>
+        <input class="gift-input" type="text" id="giftSenderInput" maxlength="12" placeholder="一位想你的人" />
+      </div>
+      <div class="note-editor">
+        <label for="giftMsgInput">写给 TA 的花束留言：</label>
+        <input class="gift-input" type="text" id="giftMsgInput" maxlength="40" placeholder="送你一束亲手搭配的温柔，愿你今天顺顺利利" />
+      </div>
+      <div class="gift-link-box hidden" id="giftLinkBox">
+        <input type="text" id="giftUrlOutput" readonly />
+        <p class="gift-copy-tip" id="giftCopyTip">链接已复制，直接粘贴发给微信好友即可</p>
+      </div>
+      <div class="modal-actions">
+        <button class="pill-btn primary full" id="btnCreateGiftLink">生成送花链接并复制</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gift Receive Modal (Recipient Envelope) -->
+  <div class="modal-backdrop hidden" id="giftReceiveModal">
+    <div class="modal-card gift-receive-card">
+      <div class="gift-seal">一束温柔 · 专属花礼</div>
+      <h3 class="gift-receive-title" id="giftReceiveFrom">有人为你亲手搭配了一束花</h3>
+      <p class="gift-receive-msg" id="giftReceiveMsg"></p>
+      <button class="pill-btn primary full" id="btnUnwrapGift">拆开看看</button>
     </div>
   </div>
 
